@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Output directories with many files
+state_maps/
+state_maps_plotly/
+state_specific_plots/
+old/
+
+# Generated PDFs (can be regenerated)
+*.pdf
+
+# Large data files
+confounders_*.csv
+*_results.csv
+*_summary.csv
+results_*.txt
+
+# Shapefiles (large binary files)
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.xml
+
+# R data files
+*.RData
+*.Rhistory
