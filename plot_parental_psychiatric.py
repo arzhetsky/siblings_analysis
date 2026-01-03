@@ -174,16 +174,22 @@ for idx, (psych_term, psych_label) in enumerate(zip(psych_terms, psych_labels)):
     ax.errorbar(positions, odds_ratios,
                 yerr=[yerr_lower, yerr_upper],
                 fmt='none', ecolor=colors[idx], capsize=4, capthick=1.5,
-                linewidth=1.5, alpha=0.8)
+                linewidth=1.5, alpha=0.8, zorder=3)
 
     # Plot horizontal lines at OR values
     for i, pos in enumerate(positions):
         if not np.isnan(odds_ratios[i]):
             ax.hlines(odds_ratios[i], pos - bar_width/2, pos + bar_width/2,
-                     colors=colors[idx], linewidth=3, alpha=0.9, label=psych_label if i == 0 else '')
+                     colors=colors[idx], linewidth=3, alpha=0.9,
+                     label=psych_label if i == 0 else '', zorder=4)
+
+# Add alternating background colors for each disease
+for i in range(len(selected_diseases)):
+    if i % 2 == 0:  # Even indices get light grey background
+        ax.axvspan(i - 0.5, i + 0.5, facecolor='lightgrey', alpha=0.2, zorder=0)
 
 # Add horizontal line at OR=1
-ax.axhline(y=1, color='black', linestyle='--', linewidth=2, alpha=0.7, label='No effect (OR=1)')
+ax.axhline(y=1, color='black', linestyle='--', linewidth=2, alpha=0.7, label='No effect (OR=1)', zorder=1)
 
 # Format x-axis
 disease_labels = [dis2name.get(dis, dis.replace('_', ' ')) for dis in selected_diseases]

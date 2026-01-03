@@ -149,16 +149,27 @@ for idx, (gap_term, gap_label) in enumerate(zip(gap_terms, gap_labels)):
     ax.errorbar(positions, odds_ratios,
                 yerr=[yerr_lower, yerr_upper],
                 fmt='none', ecolor=colors[idx], capsize=4, capthick=1.5,
-                linewidth=1.5, alpha=0.8)
+                linewidth=1.5, alpha=0.8, zorder=3)
 
     # Plot horizontal lines at OR values
     for i, pos in enumerate(positions):
         if not np.isnan(odds_ratios[i]):
             ax.hlines(odds_ratios[i], pos - bar_width/2, pos + bar_width/2,
-                     colors=colors[idx], linewidth=3, alpha=0.9, label=gap_label if i == 0 else '')
+                     colors=colors[idx], linewidth=3, alpha=0.9,
+                     label=gap_label if i == 0 else '', zorder=4)
+
+# Add alternating background colors for each disease (before other elements)
+# Need to set y-limits first to get proper background spans
+y_min_temp = np.min(all_or_lower) * 0.9
+y_max_temp = np.max(all_or_upper) * 1.1
+
+for i in range(len(selected_diseases)):
+    if i % 2 == 0:  # Even indices get light grey background
+        center = i + bar_width
+        ax.axvspan(center - 0.5, center + 0.5, facecolor='lightgrey', alpha=0.2, zorder=0)
 
 # Add horizontal line at OR=1
-ax.axhline(y=1, color='red', linestyle='--', linewidth=2, alpha=0.7, label='No effect (OR=1)')
+ax.axhline(y=1, color='red', linestyle='--', linewidth=2, alpha=0.7, label='No effect (OR=1)', zorder=1)
 
 # Format x-axis
 disease_labels = [dis2name.get(dis, dis.replace('_', ' ')) for dis in selected_diseases]
@@ -176,10 +187,10 @@ ax.set_yscale('log')
 y_min = np.min(all_or_lower) * 0.9
 y_max = np.max(all_or_upper) * 1.1
 
-# Add detailed grid
-ax.grid(True, which='major', axis='y', linestyle='-', alpha=0.4, linewidth=0.8)
-ax.grid(True, which='minor', axis='y', linestyle=':', alpha=0.2, linewidth=0.5)
-ax.grid(True, which='major', axis='x', linestyle='-', alpha=0.2, linewidth=0.5)
+# Add detailed grid (on top of backgrounds but behind data)
+ax.grid(True, which='major', axis='y', linestyle='-', alpha=0.4, linewidth=0.8, zorder=2)
+ax.grid(True, which='minor', axis='y', linestyle=':', alpha=0.2, linewidth=0.5, zorder=2)
+ax.grid(True, which='major', axis='x', linestyle='-', alpha=0.2, linewidth=0.5, zorder=2)
 
 # Set y-axis limits and ticks
 ax.set_ylim([y_min, y_max])
