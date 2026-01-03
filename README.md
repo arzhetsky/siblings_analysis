@@ -44,11 +44,15 @@ pip install pandas numpy matplotlib scipy plotly kaleido
 - `plot_gap_odds_ratios.py` - Sibling age gap effects (3 gap categories + comparison)
 - `plot_parental_psychiatric.py` - Parental psychiatric condition effects (father/mother/both + scatter)
 - `plot_parental_age_comparison.py` - Parental age >36 effects by disease system
+- `plot_sex_effects.py` - Sex effects on disease risk (male vs female)
+- `plot_sib_number.py` - Sibling birth order effects with age gap interactions
+- `plot_urbanization.py` - Urbanization effects (suburban/urban vs rural)
 - `plot_state_maps_plotly.py` - Geographic state maps with log-scale colorbars
 - `plot_state_specific_ORs.py` - State-specific OR plots (horizontal layout)
 - `plot_states.py` - State-level disease risk visualization
 - `plot_sysytem_effects.py` - Disease system comparison plots
 - `compare_results_c_s.py` - State vs county cluster correlation analysis
+- `cluster_geographic_patterns.py` - Hierarchical clustering of diseases by geographic patterns
 
 ### Reference Data
 - `dis2name.py` - Disease code to human-readable name mapping
@@ -110,6 +114,30 @@ python plot_state_specific_ORs.py
 ```
 Outputs: 89 horizontal OR plots + summary heatmap + CSV summaries
 
+**Sex effects:**
+```bash
+python plot_sex_effects.py
+```
+Outputs: 2 plots (all diseases + significant effects only)
+
+**Sibling birth order effects:**
+```bash
+python plot_sib_number.py
+```
+Outputs: 4 individual plots (main effect + 3 age gap interactions) + 1 comparison plot
+
+**Urbanization effects:**
+```bash
+python plot_urbanization.py
+```
+Outputs: 2 individual plots (suburban/urban vs rural) + 1 comparison plot
+
+**Geographic clustering:**
+```bash
+python cluster_geographic_patterns.py
+```
+Outputs: Dendrogram + cluster average maps + membership CSV
+
 ## Key Findings
 
 ### Geographic Variation
@@ -129,15 +157,36 @@ Outputs: 89 horizontal OR plots + summary heatmap + CSV summaries
 - **Parental age correlation**: r = 0.948 (paternal vs maternal age >36 effects)
 - Strong evidence for shared genetic/environmental mechanisms
 
+### Sex Differences
+- **85 out of 89 diseases** (96%) show significant sex differences
+- **68 diseases** have lower risk in males (higher in females)
+- **17 diseases** have higher risk in males
+- **Highest male risk**: ADHD (OR = 5.92), Autism (OR = 3.41), Osteochondrosis (OR = 2.78)
+- **Highest female risk**: UTI (OR = 0.001), Goiter (OR = 0.075), Migraine (OR = 0.084)
+
+### Sibling Birth Order
+- **40 diseases** show significant birth order effects
+- Main effect: younger vs older sibling
+- Interactions with age gaps reveal complex patterns
+- Birth order effects vary substantially by sibling age spacing
+
+### Urbanization
+- **13 diseases** show significant urbanization effects
+- Comparison groups: suburban vs rural, urban vs rural
+- Smaller effect size compared to other confounders
+- Suggests limited direct urbanization impact on disease risk
+
 ## Visualization Features
 
 All plots include:
 - ✅ Log scale for odds ratios
 - ✅ Detailed grid lines (major and minor)
 - ✅ Tight axis limits based on actual CI ranges
-- ✅ Vertical colorbars with balanced proportions
+- ✅ Alternating backgrounds for easier disease tracking across categories
+- ✅ Vertical colorbars with balanced proportions (geographic maps)
 - ✅ High-resolution PDF output (publication-ready)
 - ✅ Only statistically significant effects (CI ≠ 1)
+- ✅ Horizontal lines at OR values with error bars (comparison plots)
 
 ## Model Specifications
 
