@@ -18,6 +18,7 @@ Thumbs.db
 state_maps/
 state_maps_plotly/
 state_specific_plots/
+geographic_clusters/
 old/
 
 # Generated PDFs (can be regenerated)
